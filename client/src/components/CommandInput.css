@@ -1,0 +1,49 @@
+/* --- Styling for the Command Input Form --- */
+
+.command-form {
+  display: flex;
+  gap: 0.75rem; /* 12px */
+  margin-top: 1rem; /* 16px */
+  width: 100%;
+}
+
+.command-input {
+  flex-grow: 1; /* Take up all available space */
+  padding: 0.75rem 1rem; /* 12px 16px */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.command-input::placeholder {
+  color: #999;
+}
+
+.command-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+}
+
+.command-button {
+  padding: 0.75rem 1.5rem; /* 12px 24px */
+  border: none;
+  border-radius: 8px;
+  background-color: #007bff;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, opacity 0.2s;
+}
+
+.command-button:hover {
+  background-color: #0056b3;
+}
+
+.command-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background-color: #007bff;
+}

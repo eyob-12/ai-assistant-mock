@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    container_name: ai_assistant_db
+    restart: always
+    environment:
+      # These credentials are used by Postgres to initialize the database
+      POSTGRES_USER: eyob-12
+      POSTGRES_PASSWORD: eyob-12
+      POSTGRES_DB: ai_assistant
+      
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      # This is a great addition! It waits for the DB to be ready.
+      test: ["CMD-SHELL", "pg_isready -U eyob-12"] # Corrected user
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: ai_assistant_backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      DATABASE_URL: "postgresql://eyob-12:eyob-12@localhost:5432/ai_assistant?schema=public"
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    command: npm run dev
+
+volumes:
+  postgres_data:
